@@ -2952,8 +2952,9 @@ const ELEVENLABS_API_KEY = 'sk_c58a629c45bca7bfb17b4462701fe16ad61d84ff7af4f914'
                 const msg = error.message || '';
                 if (msg.includes('Free users cannot use library voices') || msg.includes('library voices')) {
                     showToast("Tu plan Free no permite voces de biblioteca. Usa un Voice ID de tu cuenta (Voice Lab).", "error");
-                } else if (msg.includes('quota') || msg.includes('Quota')) {
-                    showToast("Cuota de ElevenLabs agotada. Usando voz nativa.", "info");
+                } else if (msg.includes('quota') || msg.includes('Quota') || msg.includes('credits')) {
+                    // Silencioso: fallback automático a voz nativa
+                    console.log('ElevenLabs quota exceeded, falling back to native TTS');
                 } else {
                     showToast("Error con ElevenLabs, usando voz nativa del navegador.", "info");
                 }
